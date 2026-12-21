@@ -5,7 +5,6 @@ const mossImages = Array.from({ length: 201 }, (_, i) => `Moss Images/${i}.jpg`)
 const mossImage = document.getElementById('mossImage');
 const dayCount = document.getElementById('dayCount');
 const dayDescription = document.getElementById('dayDescription');
-const infoMessage = document.getElementById('infoMessage');
 const themeToggle = document.getElementById('themeToggle');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
@@ -116,9 +115,6 @@ function updateDisplay() {
 
   // Update description
   updateDescription(currentDay, todayDayNumber);
-
-  // Update info message
-  updateInfoMessage(currentDayOffset, todayDayNumber);
 }
 
 // Animate number change
@@ -166,17 +162,6 @@ function updateDescription(currentDay, todayDayNumber) {
     dayDescription.textContent = 'Tomorrow\'s moss (sneak peek!)';
   } else {
     dayDescription.textContent = `How did you break into the moss vaults!?`;
-  }
-}
-
-// Update info message
-function updateInfoMessage(offset) {
-  if (offset === 0) {
-    infoMessage.textContent = 'Enjoy your free daily dose!';
-  } else if (offset > 0) {
-    infoMessage.textContent = `You're browsing the future...`;
-  } else {
-    infoMessage.textContent = `Reliving the past`;
   }
 }
 
